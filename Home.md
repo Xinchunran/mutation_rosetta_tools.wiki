@@ -11,8 +11,37 @@ python2.7 ~/rosetta/tools/protein_tools/scripts/clean_pdb.py 3GBM AB #Download t
 
 After running the command, 3GBM_A.pdb, 3GBM_A.fasta, 3GBM_B.pdb, 3GBM_B.fasta and 3GBM_AB.pdb should under current folder. Now take the 3GBM_AB.pdb file as our input for mutation generation. 
 
-First go to enzyhtp webpage
+First go to enzyhtp [webpage](https://github.com/ChemBioHTP/EnzyHTP) and following the READme file to set the condo environment for enzyHTP running. 
 
+```bash
+git clone https://github.com/ChemBioHTP/EnzyHTP.git
 
+#install the bumpy package
+conda install numpy
+
+#install the open babel package
+conda install openbabel -c conda-forge
+
+#install the pdb2pqr package
+git clone https://github.com/Electrostatics/pdb2pqr.git
+cd pdb2pqr
+pip install .
+
+#Then set the enzyHTP to the python executable pathway
+export PYTHONPATH=$PYTHONPATH:{your_path}/EnzyHTP/
+```
+
+When the EnzyHTP pathway is set. You can plug in the mut_generator.py under with your pdb structure files. And set the pdb structure links in the mut_generator.py. And then change the protein mutation site in the pdb structure files. 
+
+```python
+python3.9 mut_generator.py #the mutated protein structures are under the current folder. 
+
+python pdb_check.py mutated_pdb_id.pdb original.pdb mutation_map.csv
+```
+
+After you got the initial mutated structures try to use the build in pdb renumber to prevent the pdb file numbering problem in the rosetta
+```python
+python2.7 ~/rosetta/tools/protein_tools/scripts/pdb_renumber.py  3GBM_AB.pdb #the number will reset from the first residue as N.o 1
+```
 
 
