@@ -31,7 +31,7 @@ pip install .
 export PYTHONPATH=$PYTHONPATH:{your_path}/EnzyHTP/
 ```
 
-When the EnzyHTP pathway is set. You can plug in the mut_generator.py under with your pdb structure files. And set the pdb structure links in the mut_generator.py. And then change the protein mutation site in the pdb structure files. 
+When the EnzyHTP pathway is set. You can plug in the mut_generator.py under with your pdb structure files. And set the pdb structure links in the mut_generator.py. And then change the protein mutation site in the pdb structure files. The mutation map example is under the ./test_mutate.csv the first column should be the protein sequence name and the second columns should be the protein mutation sites such as [X123Y] the original X amino acid at site 123 changing into Y amino acid. 
 
 ```python
 python3.9 mut_generator.py #the mutated protein structures are under the current folder. 
